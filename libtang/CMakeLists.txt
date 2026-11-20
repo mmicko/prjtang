@@ -1,7 +1,7 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.15)
 project(libtang)
 
-option(BUILD_SHARED "Build shared Tang library" ON)
+option(BUILD_SHARED "Build shared Tang library" OFF)
 option(STATIC_BUILD "Create static build of Tang tools" OFF)
 
 set(PROGRAM_PREFIX "" CACHE STRING "Name prefix for executables")
@@ -41,15 +41,14 @@ if (WASI)
 else()
     set(USE_THREADS ON)
 endif()
-set(boost_libs filesystem program_options system)
+set(boost_libs filesystem program_options)
 if (USE_THREADS)
     list(APPEND boost_libs thread)
 else()
     add_definitions(-DNO_THREADS)
 endif()
-set(Boost_NO_BOOST_CMAKE ON)
 
-find_package(Boost REQUIRED COMPONENTS ${boost_libs})
+find_package(Boost CONFIG REQUIRED COMPONENTS ${boost_libs})
 
 find_package(Git)
 
