@@ -678,9 +678,12 @@ Chip Bitstream::deserialise_chip()
 void Bitstream::write_bit(std::ostream &out)
 {
     for (const auto &str : metadata) {
+        if (str.empty())
+            continue;
         out << str;
         out.put(0x0a);
     }
+    out.put(0x0a);
     // Dump raw bitstream
     out.write(reinterpret_cast<const char *>(&(data[0])), data.size());
 }
