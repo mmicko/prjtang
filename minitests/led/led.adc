@@ -1,0 +1,1 @@
+set_pin_assignment {led_r} { LOCATION = R3; IOSTANDARD = LVCMOS33; }
